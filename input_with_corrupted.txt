@@ -1,0 +1,18 @@
+timestamp=2024-02-24T16:22:15Z metric=cpu_usage_percent host=webserver1 value=72
+this is a corrupted line that should be ignored
+timestamp=2024-02-24T16:22:20Z level=INFO message="Scheduled maintenance starting" host=webserver1
+!@#$%^&* random garbage
+timestamp=2024-02-24T16:22:25Z request_method=POST request_url="/api/update" response_status=202 response_time_ms=200 host=webserver1
+12345 just numbers
+timestamp=2024-02-24T16:22:30Z metric=memory_usage_percent host=webserver1 value=85
+incomplete log entry without type identifier
+timestamp=2024-02-24T16:22:35Z level=ERROR message="Update process failed" error_code=5012 host=webserver1
+Lorem ipsum dolor sit amet
+timestamp=2024-02-24T16:22:40Z request_method=GET request_url="/api/status" response_status=200 response_time_ms=100 host=webserver1
+
+timestamp=2024-02-24T16:22:45Z metric=disk_usage_percent mountpoint=/ host=webserver1 value=68
+{"json": "format", "not": "supported"}
+timestamp=2024-02-24T16:22:50Z level=DEBUG message="Retrying update process" attempt=1 host=webserver1
+<xml>format not supported</xml>
+timestamp=2024-02-24T16:22:55Z request_method=POST request_url="/api/retry" response_status=503 response_time_ms=250 host=webserver1
+
