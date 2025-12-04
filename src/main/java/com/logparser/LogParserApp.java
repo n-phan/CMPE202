@@ -29,6 +29,7 @@ public class LogParserApp {
             System.out.println("APM logs processed: " + parser.getApmLogCount());
             System.out.println("Application logs processed: " + parser.getApplicationLogCount());
             System.out.println("Request logs processed: " + parser.getRequestLogCount());
+            System.out.println("Invalid log entries (skipped): " + parser.getInvalidLogCount());
             System.out.println("\nOutput files created:");
             System.out.println("  - apm.json");
             System.out.println("  - application.json");

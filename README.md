@@ -26,10 +26,26 @@ java -jar target/log-parser-1.0-SNAPSHOT.jar --file input.txt
 ### `input.txt`
 Contains 21 valid log entries (7 APM, 7 Application, 7 Request logs). Use this to verify basic functionality.
 
+```bash
+java -jar target/log-parser-1.0-SNAPSHOT.jar --file input.txt
+```
+
+**Expected behavior:** All log entries are valid and will be processed successfully.
+
+**Expected output:**
+```
+Log parsing completed successfully!
+APM logs processed: 7
+Application logs processed: 7
+Request logs processed: 7
+Invalid log entries (skipped): 0
+```
+
 ### `input_with_corrupted.txt`
 Contains a mix of valid and corrupted/incompatible log entries to demonstrate error handling. The file includes:
 - 9 valid log entries (3 APM, 3 Application, 3 Request)
-- 8 corrupted lines (random text, special characters, JSON/XML formats, etc.)
+- 7 corrupted lines (random text, special characters, JSON/XML formats, etc.)
+- 1 empty line (skipped, not counted as invalid)
 
 **Expected behavior:** The application silently ignores corrupted lines and only processes valid entries.
 
@@ -43,6 +59,7 @@ Log parsing completed successfully!
 APM logs processed: 3
 Application logs processed: 3
 Request logs processed: 3
+Invalid log entries (skipped): 7
 ```
 
 ### Output Files

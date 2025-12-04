@@ -15,7 +15,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,6 +37,9 @@ public class LogParser {
     private final List<APMLog> apmLogs;
     private final List<ApplicationLog> applicationLogs;
     private final List<RequestLog> requestLogs;
+    
+    // Count of invalid/corrupted log entries
+    private int invalidLogCount;
 
     /**
      * Create a LogParser with the specified input file and output strategy.
@@ -57,6 +59,7 @@ public class LogParser {
         this.apmLogs = new ArrayList<>();
         this.applicationLogs = new ArrayList<>();
         this.requestLogs = new ArrayList<>();
+        this.invalidLogCount = 0;
     }
 
     /**
@@ -92,6 +95,9 @@ public class LogParser {
                 } else if (log instanceof RequestLog reqLog) {
                     requestLogs.add(reqLog);
                     requestAggregator.addLog(reqLog);
+                } else {
+                    // Log was not recognized (corrupted or incompatible)
+                    invalidLogCount++;
                 }
             }
         }
@@ -157,6 +163,13 @@ public class LogParser {
      */
     public int getRequestLogCount() {
         return requestLogs.size();
+    }
+
+    /**
+     * Get the number of invalid/corrupted log entries that were skipped.
+     */
+    public int getInvalidLogCount() {
+        return invalidLogCount;
     }
 }
 
